@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Gau Pavanam Cup Dhoop Box">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d6"/>
+      <stop offset="100%" stop-color="#e8d6bc"/>
+    </linearGradient>
+    <linearGradient id="boxMain2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a52f1e"/>
+      <stop offset="55%" stop-color="#7c1d12"/>
+      <stop offset="100%" stop-color="#5d130a"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7dd97"/>
+      <stop offset="50%" stop-color="#d49e3d"/>
+      <stop offset="100%" stop-color="#9e6d1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg2)"/>
+  <ellipse cx="400" cy="415" rx="280" ry="34" fill="#6f4c31" opacity="0.22"/>
+
+  <!-- Packaging Box Behind -->
+  <g transform="translate(215 70)">
+    <rect x="0" y="0" width="370" height="255" rx="8" fill="url(#boxMain2)" stroke="url(#gold2)" stroke-width="3.5"/>
+    <rect x="12" y="12" width="346" height="231" rx="4" fill="none" stroke="url(#gold2)" stroke-width="1.4"/>
+    <rect x="55" y="34" width="260" height="170" rx="14" fill="#fff7e9" stroke="url(#gold2)" stroke-width="2.5"/>
+    <g transform="translate(165 44) scale(0.9)">
+      <path d="M22 6 C14 6, 9 12, 9 19 C9 26, 15 32, 22 32 C29 32, 35 26, 35 19 C35 12, 30 6, 22 6 Z" fill="none" stroke="#6d3518" stroke-width="2"/>
+      <path d="M10 12 C5 8, 5 3, 12 7 M34 12 C39 8, 39 3, 32 7" fill="none" stroke="#6d3518" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 14 L22 22" stroke="#c66a1b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="185" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#4e230d">Gau Pavanam</text>
+    <line x1="100" y1="118" x2="270" y2="118" stroke="#c9963b" stroke-width="1.2"/>
+    <text x="185" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#8b2013">Cup Dhoop</text>
+    <text x="185" y="176" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="2" fill="#6d4c37">SAMBRANI &amp; GUGGAL CUPS</text>
+  </g>
+
+  <!-- 3 Cow Dung Dhoop Cups in Front -->
+  <g transform="translate(175 305)">
+    <!-- Left Cup -->
+    <path d="M12 20 L84 20 L74 86 Q48 96 22 86 Z" fill="#6a4024" stroke="#3f2311" stroke-width="2.5"/>
+    <ellipse cx="48" cy="20" rx="36" ry="11" fill="#8b5835"/>
+    <ellipse cx="48" cy="21" rx="22" ry="6" fill="#d1984a"/>
+    <!-- Center Lit Cup -->
+    <g transform="translate(175 -10)">
+      <path d="M10 22 L94 22 L82 96 Q52 108 22 96 Z" fill="#5e361c" stroke="#361c0c" stroke-width="2.5"/>
+      <ellipse cx="52" cy="22" rx="42" ry="12" fill="#7d4c2c"/>
+      <ellipse cx="52" cy="22" rx="26" ry="7" fill="#d9933c"/>
+      <circle cx="52" cy="22" r="6" fill="#ff7324"/>
+      <path d="M52 10 C38 -20, 68 -45, 50 -78" fill="none" stroke="#c9a574" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    </g>
+    <!-- Right Cup -->
+    <g transform="translate(360 4)">
+      <path d="M12 20 L84 20 L74 86 Q48 96 22 86 Z" fill="#6a4024" stroke="#3f2311" stroke-width="2.5"/>
+      <ellipse cx="48" cy="20" rx="36" ry="11" fill="#8b5835"/>
+      <ellipse cx="48" cy="21" rx="22" ry="6" fill="#d1984a"/>
+    </g>
+  </g>
+</svg>

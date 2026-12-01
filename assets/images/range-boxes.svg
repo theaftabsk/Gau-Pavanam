@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Gau Pavanam Premium Incense Range">
+  <defs>
+    <linearGradient id="boxRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a82f1d"/>
+      <stop offset="55%" stop-color="#7c1d12"/>
+      <stop offset="100%" stop-color="#581209"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7dd97"/>
+      <stop offset="50%" stop-color="#d49e3d"/>
+      <stop offset="100%" stop-color="#9e6d1c"/>
+    </linearGradient>
+    <linearGradient id="woodSlab" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b98b5a"/>
+      <stop offset="50%" stop-color="#cfa371"/>
+      <stop offset="100%" stop-color="#9b6d3f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Botanical green leaves behind -->
+  <g fill="#5b7c3e" opacity="0.88">
+    <ellipse cx="145" cy="145" rx="52" ry="14" transform="rotate(-48 145 145)"/>
+    <ellipse cx="122" cy="185" rx="48" ry="12" transform="rotate(-24 122 185)"/>
+    <ellipse cx="525" cy="185" rx="46" ry="12" transform="rotate(28 525 185)"/>
+    <ellipse cx="545" cy="215" rx="42" ry="11" transform="rotate(10 545 215)"/>
+  </g>
+
+  <!-- Wooden Slab Base -->
+  <ellipse cx="330" cy="288" rx="265" ry="28" fill="#5e3e22" opacity="0.22"/>
+  <path d="M88 265 Q330 245 572 265 L562 288 Q330 306 98 288 Z" fill="#6f4626"/>
+  <ellipse cx="330" cy="265" rx="242" ry="22" fill="url(#woodSlab)" stroke="#8c5e34" stroke-width="2"/>
+
+  <!-- Small Brass Dhoop Burner on Left -->
+  <g transform="translate(88 205)">
+    <ellipse cx="32" cy="58" rx="22" ry="7" fill="#a87624"/>
+    <path d="M10 38 Q32 62 54 38 Z" fill="#d4a243" stroke="#855a16" stroke-width="1.5"/>
+    <path d="M12 38 Q32 8 52 38 Z" fill="#e6bc65" stroke="#855a16" stroke-width="1.5"/>
+    <circle cx="32" cy="12" r="4" fill="#b88429"/>
+  </g>
+
+  <!-- Box 1: Agarbatti (Tall Left) -->
+  <g transform="translate(152 62)">
+    <rect x="0" y="0" width="136" height="202" rx="6" fill="url(#boxRed)" stroke="url(#goldTrim)" stroke-width="3"/>
+    <rect x="8" y="8" width="120" height="186" rx="3" fill="none" stroke="url(#goldTrim)" stroke-width="1.2"/>
+    <rect x="18" y="24" width="100" height="132" rx="10" fill="#fff7e9" stroke="url(#goldTrim)" stroke-width="2"/>
+    <text x="68" y="82" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#4e230d">Gau Pavanam</text>
+    <line x1="34" y1="92" x2="102" y2="92" stroke="#c9963b" stroke-width="1"/>
+    <text x="68" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#8b2013">Agarbatti</text>
+    <text x="68" y="136" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1" fill="#6d4c37">NATURAL</text>
+  </g>
+
+  <!-- Box 2: Cup Dhoop (Center) -->
+  <g transform="translate(296 122)">
+    <rect x="0" y="0" width="128" height="145" rx="6" fill="url(#boxRed)" stroke="url(#goldTrim)" stroke-width="3"/>
+    <rect x="8" y="8" width="112" height="129" rx="3" fill="none" stroke="url(#goldTrim)" stroke-width="1.2"/>
+    <rect x="16" y="20" width="96" height="98" rx="10" fill="#fff7e9" stroke="url(#goldTrim)" stroke-width="2"/>
+    <text x="64" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-weight="bold" fill="#4e230d">Gau Pavanam</text>
+    <line x1="30" y1="73" x2="98" y2="73" stroke="#c9963b" stroke-width="1"/>
+    <text x="64" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#8b2013">Cup Dhoop</text>
+  </g>
+
+  <!-- Box 3: Dhoop Sticks (Right) -->
+  <g transform="translate(432 86)">
+    <rect x="0" y="0" width="132" height="180" rx="6" fill="url(#boxRed)" stroke="url(#goldTrim)" stroke-width="3"/>
+    <rect x="8" y="8" width="116" height="164" rx="3" fill="none" stroke="url(#goldTrim)" stroke-width="1.2"/>
+    <rect x="16" y="22" width="100" height="120" rx="10" fill="#fff7e9" stroke="url(#goldTrim)" stroke-width="2"/>
+    <text x="66" y="74" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#4e230d">Gau Pavanam</text>
+    <line x1="32" y1="84" x2="100" y2="84" stroke="#c9963b" stroke-width="1"/>
+    <text x="66" y="105" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="bold" fill="#8b2013">Dhoop Sticks</text>
+    <text x="66" y="126" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="1" fill="#6d4c37">HERBAL</text>
+  </g>
+
+  <!-- Foreground White Flowers & Marigold -->
+  <circle cx="152" cy="262" r="16" fill="#e67e22"/>
+  <circle cx="152" cy="262" r="9" fill="#f5b041"/>
+  <g transform="translate(556 260)">
+    <circle cx="0" cy="-8" r="8" fill="#fffdf8" stroke="#e4d7c3"/>
+    <circle cx="8" cy="2" r="8" fill="#fffdf8" stroke="#e4d7c3"/>
+    <circle cx="-8" cy="2" r="8" fill="#fffdf8" stroke="#e4d7c3"/>
+    <circle cx="0" cy="0" r="4" fill="#f3b73f"/>
+  </g>
+</svg>

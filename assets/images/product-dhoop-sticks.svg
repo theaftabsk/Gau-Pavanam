@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Gau Pavanam Dhoop Sticks Box">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d6"/>
+      <stop offset="100%" stop-color="#e8d6bc"/>
+    </linearGradient>
+    <linearGradient id="boxMain3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e2a1b"/>
+      <stop offset="50%" stop-color="#7c1d12"/>
+      <stop offset="100%" stop-color="#5d130a"/>
+    </linearGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7dd97"/>
+      <stop offset="50%" stop-color="#d49e3d"/>
+      <stop offset="100%" stop-color="#9e6d1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bg3)"/>
+  <ellipse cx="410" cy="415" rx="280" ry="34" fill="#6f4c31" opacity="0.22"/>
+
+  <!-- Dhoop Sticks Packaging Box -->
+  <g transform="translate(185 88)">
+    <polygon points="0,12 22,0 22,225 0,237" fill="#52120a"/>
+    <rect x="22" y="12" width="446" height="225" rx="6" fill="url(#boxMain3)" stroke="url(#gold3)" stroke-width="3.5"/>
+    <rect x="34" y="24" width="422" height="201" rx="4" fill="none" stroke="url(#gold3)" stroke-width="1.4"/>
+    <rect x="90" y="42" width="310" height="165" rx="14" fill="#fff7e9" stroke="url(#gold3)" stroke-width="2.5"/>
+    <g transform="translate(225 54) scale(0.9)">
+      <path d="M22 6 C14 6, 9 12, 9 19 C9 26, 15 32, 22 32 C29 32, 35 26, 35 19 C35 12, 30 6, 22 6 Z" fill="none" stroke="#6d3518" stroke-width="2"/>
+      <path d="M10 12 C5 8, 5 3, 12 7 M34 12 C39 8, 39 3, 32 7" fill="none" stroke="#6d3518" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 14 L22 22" stroke="#c66a1b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="245" y="118" text-anchor="middle" font-family="Georgia, serif" font-size="31" font-weight="bold" fill="#4e230d">Gau Pavanam</text>
+    <line x1="150" y1="130" x2="340" y2="130" stroke="#c9963b" stroke-width="1.2"/>
+    <text x="245" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#8b2013">Dhoop Sticks</text>
+    <text x="245" y="185" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="2" fill="#6d4c37">BAMBOO-LESS HERBAL DHOOP</text>
+  </g>
+
+  <!-- Thick Natural Dhoop Sticks Stacked in Front -->
+  <g transform="translate(155 342)">
+    <rect x="30" y="24" width="230" height="18" rx="9" fill="#704528" stroke="#452714" stroke-width="2"/>
+    <rect x="65" y="42" width="245" height="18" rx="9" fill="#835434" stroke="#452714" stroke-width="2"/>
+    <rect x="20" y="48" width="240" height="18" rx="9" fill="#5e381f" stroke="#3b200f" stroke-width="2"/>
+    <rect x="105" y="10" width="225" height="18" rx="9" fill="#784b2c" stroke="#452714" stroke-width="2"/>
+    <!-- Small terracotta holder with lit dhoop stick -->
+    <ellipse cx="430" cy="60" rx="46" ry="12" fill="#b3542d" stroke="#753016" stroke-width="2"/>
+    <rect x="424" y="-22" width="12" height="80" rx="6" fill="#5b371e" stroke="#361e0e" stroke-width="1.5"/>
+    <circle cx="430" cy="-22" r="5" fill="#ff7324"/>
+    <path d="M430 -32 C418 -56, 444 -76, 428 -102" fill="none" stroke="#c9a574" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>

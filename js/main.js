@@ -1,0 +1,326 @@
+/**
+ * Gau Pavanam — Interactive UI, Modals, Footer QR & Config Hydration
+ */
+(function () {
+  const cfg = window.GAU_PAVANAM_CONFIG || {};
+
+  function buildWhatsAppUrl(message) {
+    const num = (cfg.whatsappNumber || '919822206670').replace(/[^\d]/g, '');
+    const text = encodeURIComponent(
+      message ||
+        'Namaste Gau Pavanam! I visited your website and would like to enquire about your incense products.'
+    );
+    return `https://wa.me/${num}?text=${text}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function hydrateContactInfo() {
+    const phoneDisplay = cfg.phoneDisplay || '+91 98222 06670';
+    const telHref = `tel:${phoneDisplay.replace(/[^\d+]/g, '')}`;
+    const email = cfg.email || 'info@gaupavanam.in';
+    const waHref = buildWhatsAppUrl();
+
+    document.querySelectorAll('[data-bind="top-notice"]').forEach((el) => {
+      if (cfg.topNotice) el.textContent = cfg.topNotice;
+    });
+    document.querySelectorAll('[data-bind="tagline"]').forEach((el) => {
+      if (cfg.tagline) el.textContent = cfg.tagline;
+    });
+    document.querySelectorAll('[data-bind="phone-text"]').forEach((el) => {
+      el.textContent = phoneDisplay;
+    });
+    document.querySelectorAll('[data-bind="phone-link"]').forEach((el) => {
+      el.setAttribute('href', telHref);
+    });
+    document.querySelectorAll('[data-bind="email-text"]').forEach((el) => {
+      el.textContent = email;
+    });
+    document.querySelectorAll('[data-bind="email-link"]').forEach((el) => {
+      el.setAttribute('href', `mailto:${email}`);
+    });
+    document.querySelectorAll('[data-bind="wa-link"]').forEach((el) => {
+      el.setAttribute('href', waHref);
+    });
+    document.querySelectorAll('[data-bind="address-text"]').forEach((el) => {
+      if (cfg.address) el.textContent = cfg.address;
+    });
+    document.querySelectorAll('[data-bind="year"]').forEach((el) => {
+      el.textContent = String(new Date().getFullYear());
+    });
+  }
+
+  function renderFooterQr() {
+    const container = document.getElementById('footerQrCode');
+    if (!container || !window.GauQR) return;
+    const url = cfg.domainUrl || window.location.href || 'https://gaupavanam.in';
+    try {
+      const qr = window.GauQR.generateQR(url, 'M');
+      container.innerHTML = window.GauQR.toSVG(qr, {
+        quietZone: 2,
+        fgColor: '#241209',
+        bgColor: '#ffffff'
+      });
+    } catch (_err) {
+      // Fallback ignored if URL is empty
+    }
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    if (!grid || !Array.isArray(cfg.products)) return;
+
+    grid.innerHTML = cfg.products
+      .map(
+        (item, idx) => `
+          <article class="product-card" data-category="${escapeHtml(item.category)}">
+            <div class="product-media">
+              <div class="product-media-inner">
+                <img src="${escapeHtml(item.image)}" alt="Gau Pavanam ${escapeHtml(item.name)}" loading="lazy" />
+              </div>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">${escapeHtml(item.name)}</h3>
+              <p class="product-desc">${escapeHtml(item.shortDesc || item.description)}</p>
+              <button type="button" class="btn btn-outline-brown btn-sm view-product-btn" data-index="${idx}">
+                View Details &rarr;
+              </button>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  function applyProductFilter(filter) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach((b) => {
+      const active = (b.getAttribute('data-filter') || 'all') === filter;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('.product-card').forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      const show = filter === 'all' || cat === filter;
+      card.classList.toggle('is-hidden', !show);
+    });
+  }
+
+  function setupFilters() {
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyProductFilter(btn.getAttribute('data-filter') || 'all');
+      });
+    });
+
+    document.querySelectorAll('[data-filter-jump]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetFilter = link.getAttribute('data-filter-jump') || 'all';
+        applyProductFilter(targetFilter);
+      });
+    });
+  }
+
+  function setupProductModal() {
+    const modal = document.getElementById('productModal');
+    const closeBtn = document.getElementById('productModalClose');
+    const grid = document.getElementById('productsGrid');
+    if (!modal || !grid) return;
+
+    const imgEl = document.getElementById('modalProductImg');
+    const catEl = document.getElementById('modalProductCat');
+    const titleEl = document.getElementById('modalProductTitle');
+    const descEl = document.getElementById('modalProductDesc');
+    const specsEl = document.getElementById('modalProductSpecs');
+    const packEl = document.getElementById('modalPackNote');
+    const waEl = document.getElementById('modalWaBtn');
+
+    function close() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.view-product-btn');
+      if (!btn) return;
+      const item = (cfg.products || [])[Number(btn.getAttribute('data-index'))];
+      if (!item) return;
+
+      imgEl.src = item.image;
+      imgEl.alt = `Gau Pavanam ${item.name}`;
+      catEl.textContent = item.categoryLabel;
+      titleEl.textContent = item.name;
+      descEl.textContent = item.description;
+      packEl.textContent = item.packNote || '';
+      specsEl.innerHTML = (item.specs || [])
+        .map((s) => `<span class="spec-chip">${escapeHtml(s)}</span>`)
+        .join('');
+      waEl.href = buildWhatsAppUrl(
+        `Namaste Gau Pavanam! I would like details and pricing for "${item.name}".`
+      );
+
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  function setupGallery() {
+    const grid = document.getElementById('galleryGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    const lbClose = document.getElementById('lightboxClose');
+
+    if (grid && Array.isArray(cfg.gallery)) {
+      grid.innerHTML = cfg.gallery
+        .map(
+          (item, idx) => `
+            <button type="button" class="gallery-item" data-index="${idx}" aria-label="View ${escapeHtml(item.title)}">
+              <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+              <span class="gallery-caption">${escapeHtml(item.title)}</span>
+            </button>
+          `
+        )
+        .join('');
+    }
+
+    function close() {
+      if (!lightbox) return;
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    grid?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.gallery-item');
+      if (!btn) return;
+      const item = (cfg.gallery || [])[Number(btn.getAttribute('data-index'))];
+      if (!item || !lightbox || !lbImg || !lbCaption) return;
+
+      lbImg.src = item.image;
+      lbImg.alt = item.title;
+      lbCaption.textContent = `${item.title} — ${item.caption || ''}`;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+
+    lbClose?.addEventListener('click', close);
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+
+  function setupAboutToggle() {
+    const btn = document.getElementById('aboutReadMoreBtn');
+    const box = document.getElementById('aboutMoreStory');
+    if (!btn || !box) return;
+
+    btn.addEventListener('click', () => {
+      const open = box.classList.toggle('is-open');
+      btn.textContent = open ? 'Show Less' : 'Read More \u2192';
+    });
+  }
+
+  function setupEnquiryModal() {
+    const openBtn = document.getElementById('openEnquiryBtn');
+    const modal = document.getElementById('enquiryModal');
+    const closeBtn = document.getElementById('enquiryModalClose');
+    const form = document.getElementById('enquiryForm');
+    if (!modal) return;
+
+    function close() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    openBtn?.addEventListener('click', () => {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn?.addEventListener('click', close);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('custName')?.value || '').trim();
+      const phone = (document.getElementById('custPhone')?.value || '').trim();
+      const product = (document.getElementById('custProduct')?.value || 'General Enquiry').trim();
+      const message = (document.getElementById('custMessage')?.value || '').trim();
+
+      const composed = [
+        'Namaste Gau Pavanam!',
+        name ? `Name: ${name}` : '',
+        phone ? `Phone: ${phone}` : '',
+        `Interested In: ${product}`,
+        message ? `Message: ${message}` : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      window.open(buildWhatsAppUrl(composed), '_blank', 'noopener,noreferrer');
+      close();
+    });
+  }
+
+  function setupMobileMenu() {
+    const toggle = document.getElementById('menuToggle');
+    const drawer = document.getElementById('mobileNav');
+    if (!toggle || !drawer) return;
+
+    function setOpen(open) {
+      drawer.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(!drawer.classList.contains('is-open'));
+    });
+
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    hydrateContactInfo();
+    renderFooterQr();
+    renderProducts();
+    setupFilters();
+    setupProductModal();
+    setupGallery();
+    setupAboutToggle();
+    setupEnquiryModal();
+    setupMobileMenu();
+  });
+})();

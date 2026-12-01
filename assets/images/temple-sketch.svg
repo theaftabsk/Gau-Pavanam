@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" role="img" aria-hidden="true">
+  <g fill="none" stroke="#c5a47e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <!-- Ground line -->
+    <path d="M20 280 Q250 272 480 280"/>
+    <!-- Sacred Temple Shikhara -->
+    <path d="M210 278 L210 185 L290 185 L290 278"/>
+    <path d="M202 185 L298 185 L286 168 L214 168 Z"/>
+    <path d="M218 168 Q232 105 250 62 Q268 105 282 168"/>
+    <path d="M226 168 Q238 118 250 78 Q262 118 274 168"/>
+    <line x1="250" y1="36" x2="250" y2="62"/>
+    <circle cx="250" cy="54" r="6"/>
+    <!-- Flag -->
+    <path d="M250 38 L272 44 L250 50"/>
+    <!-- Temple Steps & Arch Door -->
+    <path d="M236 278 L236 232 Q250 216 264 232 L264 278"/>
+    <path d="M188 278 L188 212 L210 212"/>
+    <path d="M290 212 L312 212 L312 278"/>
+    <path d="M184 212 L210 194 M316 212 L290 194"/>
+    <!-- Ornamental Trees -->
+    <path d="M115 278 L115 220 M115 240 L98 225 M115 235 L130 222"/>
+    <circle cx="115" cy="196" r="34"/>
+    <circle cx="92" cy="210" r="22"/>
+    <circle cx="138" cy="208" r="22"/>
+    <path d="M392 278 L392 225"/>
+    <circle cx="392" cy="200" r="30"/>
+    <circle cx="372" cy="212" r="20"/>
+    <circle cx="412" cy="212" r="20"/>
+    <!-- Distant birds -->
+    <path d="M150 92 Q156 86 162 92 Q168 86 174 92"/>
+    <path d="M320 78 Q325 73 330 78 Q335 73 340 78"/>
+  </g>
+</svg>
