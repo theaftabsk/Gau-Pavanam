@@ -209,7 +209,16 @@
       const mockupUrlText = document.getElementById('mockupUrlText');
       const errorBox = document.getElementById('qrError');
 
-      if (cfg.domainUrl) {
+      const loc = window.location;
+      if (
+        loc &&
+        (loc.protocol === 'https:' || loc.protocol === 'http:') &&
+        loc.hostname &&
+        loc.hostname !== 'localhost' &&
+        loc.hostname !== '127.0.0.1'
+      ) {
+        urlInput.value = loc.origin;
+      } else if (cfg.domainUrl) {
         urlInput.value = cfg.domainUrl;
       }
 

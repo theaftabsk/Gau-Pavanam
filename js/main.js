@@ -57,10 +57,24 @@
     });
   }
 
+  function getLiveSiteUrl() {
+    const loc = window.location;
+    if (
+      loc &&
+      (loc.protocol === 'https:' || loc.protocol === 'http:') &&
+      loc.hostname &&
+      loc.hostname !== 'localhost' &&
+      loc.hostname !== '127.0.0.1'
+    ) {
+      return loc.origin;
+    }
+    return cfg.domainUrl || 'https://gaupavanam.in';
+  }
+
   function renderFooterQr() {
     const container = document.getElementById('footerQrCode');
     if (!container || !window.GauQR) return;
-    const url = cfg.domainUrl || window.location.href || 'https://gaupavanam.in';
+    const url = getLiveSiteUrl();
     try {
       const qr = window.GauQR.generateQR(url, 'M');
       container.innerHTML = window.GauQR.toSVG(qr, {
