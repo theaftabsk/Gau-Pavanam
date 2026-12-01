@@ -45,8 +45,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 108px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -55,7 +56,8 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   font-size: 15.5px;
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
 }
 
 img {
@@ -148,7 +150,8 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
+  min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-emblem {
@@ -163,6 +166,7 @@ select {
   display: flex;
   flex-direction: column;
   line-height: 1.08;
+  min-width: 0;
 }
 
 .brand-name {
@@ -171,6 +175,7 @@ select {
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 .brand-tag {
@@ -179,10 +184,48 @@ select {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.primary-nav {
+  display: none;
+}
+
+.mobile-quick-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 16px;
+  background: #faf3e7;
+  border-top: 1px solid var(--border-warm);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-quick-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-quick-nav a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.mobile-quick-nav a.is-active,
+.mobile-quick-nav a:hover {
+  background: var(--brown-primary);
+  color: #ffffff;
 }
 
 .nav-links {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 28px;
   list-style: none;
@@ -1264,8 +1307,12 @@ select {
 }
 
 @media (min-width: 900px) {
-  .nav-links {
-    display: flex;
+  .primary-nav {
+    display: block;
+  }
+
+  .mobile-quick-nav {
+    display: none;
   }
 
   .header-wa-btn {

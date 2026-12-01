@@ -336,6 +336,29 @@
     });
   }
 
+  function setupScrollSpy() {
+    const sections = ['home', 'products', 'about', 'gallery', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    const navLinks = document.querySelectorAll('.nav-links > li > a, .mobile-quick-nav a');
+    if (!sections.length || !navLinks.length) return;
+
+    function updateActive() {
+      const y = window.scrollY + 140;
+      let currentId = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) currentId = sec.id;
+      }
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        link.classList.toggle('is-active', href === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     hydrateContactInfo();
     renderFooterQr();
@@ -346,5 +369,6 @@
     setupAboutToggle();
     setupEnquiryModal();
     setupMobileMenu();
+    setupScrollSpy();
   });
 })();
