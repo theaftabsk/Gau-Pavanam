@@ -336,11 +336,80 @@
     });
   }
 
+  function setupHeroSlider() {
+    const slides = document.querySelectorAll('.hero-bg-photo');
+    const dots = document.querySelectorAll('.hero-dot');
+    const pillEl = document.getElementById('heroPill');
+    const titleEl = document.getElementById('heroTitle');
+    const descEl = document.getElementById('heroDesc');
+    const heroEl = document.getElementById('home');
+    if (!slides.length || !dots.length) return;
+
+    const slideCopy = [
+      {
+        pill: 'Traditional Indian Fragrances',
+        title: 'Experience the Essence of Tradition',
+        desc: 'Gau Pavanam brings you a premium range of Agarbatti, Cup Dhoop, Dhoop Sticks and other incense products, crafted with natural and traditional ingredients.'
+      },
+      {
+        pill: '100% Pure & Natural Packaging',
+        title: 'Crafted for Peaceful Daily Rituals',
+        desc: 'Explore our authentic Cow Dung Agarbatti, Sambrani Cup Dhoop, and Herbal Dhoop Sticks—handcrafted with devotion for homes and temples.'
+      },
+      {
+        pill: 'Eco-Friendly & Charcoal-Free',
+        title: 'Rooted in Sacred Vedic Heritage',
+        desc: 'Blended with pure desi cow dung, sandalwood, tulsi, and natural botanical resins for a serene, chemical-free aroma every day.'
+      }
+    ];
+
+    let current = 0;
+    let timer = null;
+
+    function goToSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+
+      const copy = slideCopy[current];
+      if (copy && pillEl && titleEl && descEl) {
+        pillEl.textContent = copy.pill;
+        titleEl.textContent = copy.title;
+        descEl.textContent = copy.desc;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(() => goToSlide(current + 1), 4500);
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-slide') || 0);
+        goToSlide(idx);
+        startAuto();
+      });
+    });
+
+    heroEl?.addEventListener('mouseenter', stopAuto);
+    heroEl?.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+  }
+
   function setupScrollSpy() {
     const sections = ['home', 'products', 'about', 'gallery', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    const navLinks = document.querySelectorAll('.nav-links > li > a, .mobile-quick-nav a');
+    const navLinks = document.querySelectorAll('.nav-links > li > a');
     if (!sections.length || !navLinks.length) return;
 
     function updateActive() {
@@ -369,6 +438,7 @@
     setupAboutToggle();
     setupEnquiryModal();
     setupMobileMenu();
+    setupHeroSlider();
     setupScrollSpy();
   });
 })();
