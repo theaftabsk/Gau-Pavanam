@@ -309,10 +309,12 @@
   function setupMobileMenu() {
     const toggle = document.getElementById('menuToggle');
     const drawer = document.getElementById('mobileNav');
+    const closeBtn = document.getElementById('mobileNavClose');
     if (!toggle || !drawer) return;
 
     function setOpen(open) {
       drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
       toggle.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
     }
@@ -321,8 +323,16 @@
       setOpen(!drawer.classList.contains('is-open'));
     });
 
+    closeBtn?.addEventListener('click', () => setOpen(false));
+
     drawer.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
     });
   }
 
