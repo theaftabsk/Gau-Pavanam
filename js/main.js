@@ -5,10 +5,10 @@
   const cfg = window.GAU_PAVANAM_CONFIG || {};
 
   function buildWhatsAppUrl(message) {
-    const num = (cfg.whatsappNumber || '919822206670').replace(/[^\d]/g, '');
+    const num = (cfg.whatsappNumber || '917416414358').replace(/[^\d]/g, '');
     const text = encodeURIComponent(
       message ||
-        'Namaste Gau Pavanam! I visited your website and would like to enquire about your incense products.'
+        'Namaste Gau Pavanam! I visited your website and would like to buy/enquire about your incense products.'
     );
     return `https://wa.me/${num}?text=${text}`;
   }
@@ -23,7 +23,7 @@
   }
 
   function hydrateContactInfo() {
-    const phoneDisplay = cfg.phoneDisplay || '+91 98222 06670';
+    const phoneDisplay = cfg.phoneDisplay || '+91 79810 14358';
     const telHref = `tel:${phoneDisplay.replace(/[^\d+]/g, '')}`;
     const email = cfg.email || 'info@gaupavanam.in';
     const waHref = buildWhatsAppUrl();
@@ -87,24 +87,39 @@
     if (!grid || !Array.isArray(cfg.products)) return;
 
     grid.innerHTML = cfg.products
-      .map(
-        (item, idx) => `
+      .map((item, idx) => {
+        const specsHtml = (item.specs || [])
+          .slice(0, 3)
+          .map((s) => `<span class="product-spec-pill">${escapeHtml(s)}</span>`)
+          .join('');
+        const badgeHtml = item.badge
+          ? `<span class="product-badge">${escapeHtml(item.badge)}</span>`
+          : '';
+        return `
           <article class="product-card" data-category="${escapeHtml(item.category)}">
+            <div class="product-glare" aria-hidden="true"></div>
             <div class="product-media">
               <div class="product-media-inner">
+                ${badgeHtml}
                 <img src="${escapeHtml(item.image)}" alt="Gau Pavanam ${escapeHtml(item.name)}" loading="lazy" />
               </div>
             </div>
             <div class="product-body">
               <h3 class="product-title">${escapeHtml(item.name)}</h3>
               <p class="product-desc">${escapeHtml(item.shortDesc || item.description)}</p>
-              <button type="button" class="btn btn-outline-brown btn-sm view-product-btn" data-index="${idx}">
-                View Details &rarr;
-              </button>
+              <div class="product-specs-row">${specsHtml}</div>
+              <div class="product-actions-row">
+                <button type="button" class="btn btn-buy btn-sm view-product-btn" data-index="${idx}">
+                  Buy Now
+                </button>
+                <button type="button" class="btn btn-outline-brown btn-sm view-product-btn" data-index="${idx}">
+                  Details &rarr;
+                </button>
+              </div>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
@@ -162,6 +177,42 @@
     const packEl = document.getElementById('modalPackNote');
     const waEl = document.getElementById('modalWaBtn');
 
+    // Inject interactive Pack Quantity selector if not already present
+    let qtyWrap = modal.querySelector('.modal-qty-wrap');
+    if (!qtyWrap && waEl) {
+      qtyWrap = document.createElement('div');
+      qtyWrap.className = 'modal-qty-wrap';
+      qtyWrap.innerHTML = `
+        <span class="qty-label">Select Pack Quantity:</span>
+        <div class="qty-pills">
+          <button type="button" class="qty-pill is-active" data-qty="1 Pack">1 Pack</button>
+          <button type="button" class="qty-pill" data-qty="3 Packs">3 Packs</button>
+          <button type="button" class="qty-pill" data-qty="5 Packs">5 Packs</button>
+          <button type="button" class="qty-pill" data-qty="12 Packs (Box / Wholesale)">12 Packs (Box)</button>
+        </div>
+      `;
+      specsEl.insertAdjacentElement('afterend', qtyWrap);
+    }
+
+    let currentProduct = null;
+    let selectedQty = '1 Pack';
+
+    function updateModalWaHref() {
+      if (!currentProduct || !waEl) return;
+      waEl.href = buildWhatsAppUrl(
+        `Namaste Gau Pavanam! I would like to buy "${currentProduct.name}" — Quantity: ${selectedQty}. Please share price & delivery details.`
+      );
+      waEl.textContent = `Order ${selectedQty} on WhatsApp \u2192`;
+    }
+
+    qtyWrap?.addEventListener('click', (e) => {
+      const pill = e.target.closest('.qty-pill');
+      if (!pill) return;
+      selectedQty = pill.getAttribute('data-qty') || '1 Pack';
+      qtyWrap.querySelectorAll('.qty-pill').forEach((p) => p.classList.toggle('is-active', p === pill));
+      updateModalWaHref();
+    });
+
     function close() {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
@@ -174,6 +225,10 @@
       const item = (cfg.products || [])[Number(btn.getAttribute('data-index'))];
       if (!item) return;
 
+      currentProduct = item;
+      selectedQty = '1 Pack';
+      qtyWrap?.querySelectorAll('.qty-pill').forEach((p, idx) => p.classList.toggle('is-active', idx === 0));
+
       imgEl.src = item.image;
       imgEl.alt = `Gau Pavanam ${item.name}`;
       catEl.textContent = item.categoryLabel;
@@ -183,9 +238,7 @@
       specsEl.innerHTML = (item.specs || [])
         .map((s) => `<span class="spec-chip">${escapeHtml(s)}</span>`)
         .join('');
-      waEl.href = buildWhatsAppUrl(
-        `Namaste Gau Pavanam! I would like details and pricing for "${item.name}".`
-      );
+      updateModalWaHref();
 
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
@@ -445,6 +498,54 @@
     updateActive();
   }
 
+  function setup3DTilt() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach((card) => {
+      const glare = card.querySelector('.product-glare');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const rx = (0.5 - y) * 10;
+        const ry = (x - 0.5) * 10;
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+        if (glare) {
+          glare.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,255,255,0.38), transparent 62%)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function setupScrollReveal() {
+    const targets = document.querySelectorAll(
+      '.section-header, .feature-cell, .product-card, .why-item, .value-card, .gallery-item, .range-banner, .contact-info-card, .contact-panel, .qr-share-card'
+    );
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    targets.forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     hydrateContactInfo();
     renderFooterQr();
@@ -457,5 +558,7 @@
     setupMobileMenu();
     setupHeroSlider();
     setupScrollSpy();
+    setup3DTilt();
+    setupScrollReveal();
   });
 })();
