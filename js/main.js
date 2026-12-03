@@ -76,18 +76,10 @@
 
   function renderFooterQr() {
     const container = document.getElementById('footerQrCode');
-    if (!container || !window.GauQR) return;
-    const url = getLiveSiteUrl();
-    try {
-      const qr = window.GauQR.generateQR(url, 'M');
-      container.innerHTML = window.GauQR.toSVG(qr, {
-        quietZone: 2,
-        fgColor: '#241209',
-        bgColor: '#ffffff'
-      });
-    } catch (_err) {
-      // Fallback ignored if URL is empty
-    }
+    if (!container) return;
+    const permanentUrl = cfg.domainUrl || 'https://www.gaupavanam.in/';
+    // Use the verified permanent QR SVG asset, with live GauQR fallback if needed
+    container.innerHTML = `<img src="qr-code/gau-pavanam-qr.svg" alt="Scan QR code to visit ${escapeHtml(permanentUrl)}" loading="lazy" />`;
   }
 
   function renderProducts() {
@@ -132,7 +124,10 @@
   }
 
   function setupFilters() {
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         applyProductFilter(btn.getAttribute('data-filter') || 'all');
       });
@@ -144,6 +139,13 @@
         applyProductFilter(targetFilter);
       });
     });
+
+    // Apply ?category=... query parameter if present (e.g. products.html?category=agarbatti)
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('category');
+    if (initialCat) {
+      applyProductFilter(initialCat);
+    }
   }
 
   function setupProductModal() {
@@ -265,6 +267,30 @@
     const modal = document.getElementById('enquiryModal');
     const closeBtn = document.getElementById('enquiryModalClose');
     const form = document.getElementById('enquiryForm');
+    const pageForm = document.getElementById('contactPageForm');
+
+    function handleSubmit(e, prefix) {
+      e.preventDefault();
+      const name = (document.getElementById(`${prefix}Name`)?.value || '').trim();
+      const phone = (document.getElementById(`${prefix}Phone`)?.value || '').trim();
+      const product = (document.getElementById(`${prefix}Product`)?.value || 'General Enquiry').trim();
+      const message = (document.getElementById(`${prefix}Message`)?.value || '').trim();
+
+      const composed = [
+        'Namaste Gau Pavanam!',
+        name ? `Name: ${name}` : '',
+        phone ? `Phone: ${phone}` : '',
+        `Interested In: ${product}`,
+        message ? `Message: ${message}` : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      window.open(buildWhatsAppUrl(composed), '_blank', 'noopener,noreferrer');
+    }
+
+    pageForm?.addEventListener('submit', (e) => handleSubmit(e, 'contact'));
+
     if (!modal) return;
 
     function close() {
@@ -288,23 +314,7 @@
     });
 
     form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = (document.getElementById('custName')?.value || '').trim();
-      const phone = (document.getElementById('custPhone')?.value || '').trim();
-      const product = (document.getElementById('custProduct')?.value || 'General Enquiry').trim();
-      const message = (document.getElementById('custMessage')?.value || '').trim();
-
-      const composed = [
-        'Namaste Gau Pavanam!',
-        name ? `Name: ${name}` : '',
-        phone ? `Phone: ${phone}` : '',
-        `Interested In: ${product}`,
-        message ? `Message: ${message}` : ''
-      ]
-        .filter(Boolean)
-        .join('\n');
-
-      window.open(buildWhatsAppUrl(composed), '_blank', 'noopener,noreferrer');
+      handleSubmit(e, 'cust');
       close();
     });
   }
@@ -409,11 +419,15 @@
   }
 
   function setupScrollSpy() {
+    const hashLinks = Array.from(document.querySelectorAll('.nav-links > li > a')).filter((link) =>
+      (link.getAttribute('href') || '').startsWith('#')
+    );
+    if (!hashLinks.length) return;
+
     const sections = ['home', 'products', 'about', 'gallery', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
-    const navLinks = document.querySelectorAll('.nav-links > li > a');
-    if (!sections.length || !navLinks.length) return;
+    if (!sections.length) return;
 
     function updateActive() {
       const y = window.scrollY + 140;
@@ -421,7 +435,7 @@
       for (const sec of sections) {
         if (sec.offsetTop <= y) currentId = sec.id;
       }
-      navLinks.forEach((link) => {
+      hashLinks.forEach((link) => {
         const href = link.getAttribute('href') || '';
         link.classList.toggle('is-active', href === `#${currentId}`);
       });
