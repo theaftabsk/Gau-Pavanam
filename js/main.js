@@ -58,6 +58,9 @@
   }
 
   function getLiveSiteUrl() {
+    if (cfg.domainUrl) {
+      return cfg.domainUrl;
+    }
     const loc = window.location;
     if (
       loc &&
@@ -68,7 +71,7 @@
     ) {
       return loc.origin;
     }
-    return cfg.domainUrl || 'https://gaupavanam.in';
+    return 'https://www.gaupavanam.in/';
   }
 
   function renderFooterQr() {

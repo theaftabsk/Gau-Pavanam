@@ -6,7 +6,7 @@ window.GAU_PAVANAM_CONFIG = {
   brandName: 'Gau Pavanam',
   tagline: 'PREMIUM INCENSE PRODUCTS',
   topNotice: 'Natural Incense Products  |  Made from Traditional & Eco-Friendly Ingredients',
-  domainUrl: 'https://gaupavanam.in',
+  domainUrl: 'https://www.gaupavanam.in/',
   whatsappNumber: '919822206670', // Country code + number without '+' or spaces
   phoneDisplay: '+91 98222 06670',
   email: 'info@gaupavanam.in',
