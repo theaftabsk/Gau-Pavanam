@@ -4,13 +4,14 @@
  */
 window.GAU_PAVANAM_CONFIG = {
   brandName: 'Gau Pavanam',
+  companyName: 'PRINIK ECO AROMATICS',
   tagline: 'PURIFYING HOMES, NATURALLY',
-  topNotice: 'Natural Cow Dung Agarbatti & Dhoop  |  Purifying Homes, Naturally',
+  topNotice: 'Charcoal Free Cow Dung Agarbatti & Dhoop  |  PRINIK ECO AROMATICS',
   domainUrl: 'https://www.gaupavanam.in/',
   whatsappNumber: '917416414358', // WhatsApp: +91 7416 414 358
   phoneDisplay: '+91 79810 14358', // Mobile: 7981014358
   email: 'info@gaupavanam.in',
-  address: '47-003, 2nd Floor, Above Kaira, Ganesh Nagar, Chinthal, Quthbullapur, Hyderabad, Telangana - 500037',
+  address: 'PRINIK ECO AROMATICS — H.No: 47-003, 2nd Floor, Above Kaira, Ganesh Nagar, Chintal, Hyderabad, Medchal (Malkajgiri) - 500037',
   businessHours: 'Mon – Sat, 9:00 AM – 7:00 PM',
 
   products: [
@@ -44,13 +45,13 @@ window.GAU_PAVANAM_CONFIG = {
       id: 'dhoop-sticks',
       category: 'dhoop-sticks',
       categoryLabel: 'Dhoop Sticks',
-      badge: 'Bamboo-Less',
+      badge: 'M.R.P. ₹115',
       name: 'Dhoop Sticks',
-      shortDesc: 'Premium herbal dhoop sticks with a rich, traditional aroma.',
+      shortDesc: 'Charcoal free cow dung dhoop sticks (100g) with rich aroma.',
       description:
-        'Thick, bamboo-less natural dhoop sticks rolled with Panchagavya ingredients, sandalwood, and aromatic botanicals for a rich, long-lasting traditional fragrance.',
+        'Charcoal free, bamboo-less cow dung dhoop sticks rolled with Panchagavya ingredients, sandalwood, and aromatic botanicals. Net Qty: 100g | M.R.P.: ₹115.00.',
       image: 'assets/images/product-dhoop-sticks.jpg',
-      specs: ['Bamboo-Less', 'Low Smoke', 'Burn: ~45 Mins'],
+      specs: ['Charcoal-Free', 'Net Qty: 100g', 'M.R.P. ₹115'],
       packNote: '100g Family & Temple Pack'
     },
     {
@@ -98,6 +99,11 @@ window.GAU_PAVANAM_CONFIG = {
       image: 'assets/images/range-boxes.jpg',
       title: 'Complete Gau Pavanam Range',
       caption: 'Agarbatti, Cup Dhoop & Dhoop Sticks packaging showcase'
+    },
+    {
+      image: 'assets/images/official-poster.jpg',
+      title: 'Official Gau Pavanam Label',
+      caption: 'PRINIK ECO AROMATICS — Charcoal Free Cow Dung Dhoop (100g | M.R.P. ₹115)'
     }
   ]
 };
