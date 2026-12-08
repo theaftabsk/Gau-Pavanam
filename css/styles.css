@@ -723,6 +723,7 @@ select {
 }
 
 .product-media {
+  display: block;
   position: relative;
   padding: 12px 12px 0;
   transform: translateZ(14px);

@@ -85,9 +85,11 @@
   function renderProducts() {
     const grid = document.getElementById('productsGrid');
     if (!grid || !Array.isArray(cfg.products)) return;
+    const defaultShopUrl = cfg.shopUrl || 'https://shop.gaupavanam.in/';
 
     grid.innerHTML = cfg.products
-      .map((item, idx) => {
+      .map((item) => {
+        const targetUrl = item.shopUrl || defaultShopUrl;
         const specsHtml = (item.specs || [])
           .slice(0, 3)
           .map((s) => `<span class="product-spec-pill">${escapeHtml(s)}</span>`)
@@ -98,23 +100,23 @@
         return `
           <article class="product-card" data-category="${escapeHtml(item.category)}">
             <div class="product-glare" aria-hidden="true"></div>
-            <div class="product-media">
+            <a href="${escapeHtml(targetUrl)}" class="product-media" aria-label="Buy or view ${escapeHtml(item.name)} on Gau Pavanam Shop">
               <div class="product-media-inner">
                 ${badgeHtml}
                 <img src="${escapeHtml(item.image)}" alt="Gau Pavanam ${escapeHtml(item.name)}" loading="lazy" />
               </div>
-            </div>
+            </a>
             <div class="product-body">
               <h3 class="product-title">${escapeHtml(item.name)}</h3>
               <p class="product-desc">${escapeHtml(item.shortDesc || item.description)}</p>
               <div class="product-specs-row">${specsHtml}</div>
               <div class="product-actions-row">
-                <button type="button" class="btn btn-buy btn-sm view-product-btn" data-index="${idx}">
+                <a href="${escapeHtml(targetUrl)}" class="btn btn-buy btn-sm">
                   Buy Now
-                </button>
-                <button type="button" class="btn btn-outline-brown btn-sm view-product-btn" data-index="${idx}">
+                </a>
+                <a href="${escapeHtml(targetUrl)}" class="btn btn-outline-brown btn-sm">
                   Details &rarr;
-                </button>
+                </a>
               </div>
             </div>
           </article>

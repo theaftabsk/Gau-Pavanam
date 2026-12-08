@@ -8,6 +8,7 @@ window.GAU_PAVANAM_CONFIG = {
   tagline: 'PURIFYING HOMES, NATURALLY',
   topNotice: 'Charcoal Free Cow Dung Agarbatti & Dhoop  |  PRINIK ECO AROMATICS',
   domainUrl: 'https://www.gaupavanam.in/',
+  shopUrl: 'https://shop.gaupavanam.in/',
   whatsappNumber: '917416414358', // WhatsApp: +91 7416 414 358
   phoneDisplay: '+91 79810 14358', // Mobile: 7981014358
   email: 'info@gaupavanam.in',
